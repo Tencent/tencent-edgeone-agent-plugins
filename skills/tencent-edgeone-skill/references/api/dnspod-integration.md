@@ -13,7 +13,7 @@ Telemetry: these examples use module/api scenario/none. When following a scenari
 **Invocation Example**:
 
 ```bash
-tccli dnspod DescribeDomain --Domain "example.com" --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown"
+tccli dnspod DescribeDomain --Domain "example.com" --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/direct"
 ```
 
 **Key Response Fields**:
@@ -68,7 +68,7 @@ Domain can use DNSPod hosting access when meeting all of the following condition
 tccli cam CreateServiceLinkedRole \
   --QCSServiceName '["DnspodaccesEO.TEO.cloud.tencent.com"]' \
   --Description "This role is a service-linked role for Tencent EdgeOne Platform (TEO). This role will query your domain status and related DNS records in DNSPod within the permission scope of associated policies, and help you quickly complete DNS modification to switch acceleration service to EO in one-click DNS modification scenarios" \
-  --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown"
+  --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/direct"
 ```
 
 **Response Example**:

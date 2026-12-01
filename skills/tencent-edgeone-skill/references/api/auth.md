@@ -7,7 +7,7 @@ Telemetry: these examples use module/api scenario/none. When following a scenari
 First, run the following command to verify the current login status:
 
 ```sh
-tccli cvm DescribeRegions --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown" 2>&1; echo "EXIT_CODE:$?"
+tccli cvm DescribeRegions --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/direct" 2>&1; echo "EXIT_CODE:$?"
 ```
 
 - If a normal result is returned, you are already logged in — no need to log in again.

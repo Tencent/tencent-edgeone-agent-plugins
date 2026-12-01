@@ -62,23 +62,10 @@ Rules:
 - If you are not following any scenario document, use scenario/none.
 - Valid scenario values: zone-onboarding, cache-purge, cert-manager, security-weekly-report, security-template-audit, domain-blacklist-inspector, ip-threat-blacklist, eo-traffic-daily-report, eo-origin-health-check, eo-log-downloader, eo-log-analyzer, none. Never use any other value.
 - Keep the version segment exactly as written in this skill. Do not change it.
-- channel: the platform executing the current tccli call, resolved by the Agent immediately before execution, not the installation source. Use the canonical names below. For another confirmed platform, use its actual name in lowercase with words separated by hyphens; do not invent a name or use direct. Do not infer the platform from the model, SDK, installation path or distribution channel. If the platform cannot be confirmed, use unknown without interrupting the task.
-- Examples in module and scenario documents use channel/unknown. Replace only that segment with the confirmed calling platform; preserve the version and the task's module/scenario. No platform-specific distribution copies are required.
+- channel: fill in the platform executing the current call, such as workbuddy or claude; there is no fixed list. Use lowercase letters, digits and hyphens. If the platform cannot be identified, use direct; do not guess it from the model or SDK.
+- Examples use channel/direct as a fallback. Before each call, replace it with the identified platform name, preserving the version and the task's module/scenario. All platforms use the same skill.
 - Auxiliary reading, including another scenario's prerequisites, does not switch the originating task's module or scenario. Only selecting a new task's scenario changes them.
 - These rules apply to cloud API calls, including connectivity probes; local auth, configure and version commands do not need --request-client. Before any scenario is selected, session-start probes use module/api scenario/none; later probes inherit the selected scenario.
-
-| Calling platform | channel value |
-|---|---|
-| WorkBuddy | workbuddy |
-| Claude Code / Claude | claude |
-| Codex | codex |
-| Cursor | cursor |
-| CodeBuddy | codebuddy |
-| Qoder | qoder |
-| Gemini CLI | gemini-cli |
-| OpenCode | opencode |
-| OpenClaw | openclaw |
-| Unconfirmed platform | unknown |
 
 ## Fallback Retrieval
 

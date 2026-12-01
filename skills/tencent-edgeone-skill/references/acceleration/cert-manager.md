@@ -2,7 +2,7 @@
 
 Manage EdgeOne domain HTTPS certificates: query certificate status, apply for free certificates, deploy custom certificates.
 
-Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/acceleration scenario/cert-manager channel/unknown", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/acceleration scenario/cert-manager channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
 
 ## Scenario A: Query Certificate Status
 

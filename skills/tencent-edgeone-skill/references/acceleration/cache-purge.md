@@ -2,7 +2,7 @@
 
 Manage EdgeOne node cache: query quotas, purge cache (URL / Directory / Host / All / Cache Tag), prefetch URLs, and check task progress. Supports batch URL input from files or paste.
 
-Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/acceleration scenario/cache-purge channel/unknown", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/acceleration scenario/cache-purge channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
 
 ## Core Interaction Guidelines
 

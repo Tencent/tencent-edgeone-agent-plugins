@@ -2,7 +2,7 @@
 
 Periodically query L7/L4 traffic trends and automatically generate Markdown daily reports with bandwidth peaks, request counts, top domains, and top regions. Supports multi-day trend comparison and per-domain multi-dimensional drill-down analysis (country, province, IP, UA, status code, URL path, referer, etc.).
 
-Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-traffic-daily-report channel/unknown", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-traffic-daily-report channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
 
 ## APIs Involved
 
@@ -196,7 +196,7 @@ tccli auth login
 3. Obtain the account UIN for report headers by calling:
 
 ```sh
-tccli cam GetUserAppId --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-traffic-daily-report channel/unknown"
+tccli cam GetUserAppId --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-traffic-daily-report channel/direct"
 ```
 
 > The response contains `Uin` (current operator), `OwnerUin` (root account), and `AppId`.

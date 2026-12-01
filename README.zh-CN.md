@@ -86,9 +86,9 @@ tencent-edgeone-skill/
 
 ## 数据与遥测
 
-Skill 使用 tccli 调用云 API，通过 RequestClient 标注 Skill 版本、模块、场景和调用平台（`channel`，例如 `workbuddy`、`claude`）。Agent 在每次 API 调用前确认平台，无法确认时填 `unknown`；各平台使用同一份 Skill，不生成专属渠道包。这些遥测标识不包含对话内容或业务命令参数；正常 API 请求仍携带完成用户任务所需的参数。本次改造不新增独立上报服务或 Hooks。
+Skill 使用 tccli 调用云 API，通过 RequestClient 标注 Skill 版本、模块、场景和调用平台（`channel`，例如 `workbuddy`、`claude`）。Agent 在每次 API 调用前自行填写当前平台名称，不限固定名单，无法识别时填 `direct`；各平台使用同一份 Skill，不生成专属渠道包。这些遥测标识不包含对话内容或业务命令参数；正常 API 请求仍携带完成用户任务所需的参数。本次改造不新增独立上报服务或 Hooks。
 
-维护者以 `skills/tencent-edgeone-skill/SKILL.md` 顶层 `version` 为唯一发布版本来源。修改后执行 `node scripts/sync-telemetry-version.mjs --write` 同步，再执行 `node scripts/sync-telemetry-version.mjs --check` 校验；只更新 RequestClient 和清单版本，不改变 tccli 版本或渠道值。
+以 `skills/tencent-edgeone-skill/SKILL.md` 顶层 `version` 为发布版本来源，RequestClient 和三份插件清单的版本与其保持一致。
 
 ## 相关资源
 

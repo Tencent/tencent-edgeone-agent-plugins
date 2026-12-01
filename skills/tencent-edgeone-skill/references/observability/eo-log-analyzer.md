@@ -2,7 +2,7 @@
 
 Users describe a fault time period and domain to automatically download logs, parse them locally, extract anomaly details, and provide pattern recognition conclusions with fault inference recommendations. Also supports traffic aggregation analysis (e.g., per-URL download volume breakdown). This is an upgrade from `eo-log-downloader.md`, which only provides download links — this scenario further completes log parsing and analysis.
 
-Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-log-analyzer channel/unknown", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-log-analyzer channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
 
 Keep this value when reusing `eo-log-downloader.md` for download steps; auxiliary reading does not switch the task's scenario.
 

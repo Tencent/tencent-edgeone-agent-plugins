@@ -1,6 +1,6 @@
 # EdgeOne Security Protection Reference
 
-> Telemetry: every tccli call under this module must carry the --request-client value given at the top of the scenario document you are following. If you are not following any scenario document, use: --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/none channel/unknown". Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+> Telemetry: every tccli call under this module must carry the --request-client value given at the top of the scenario document you are following. If you are not following any scenario document, use: --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/none channel/direct". Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
 
 Configuration and operations guide for security policy configuration snapshots, template coverage audits, and domain IP group blocklist identification.
 
