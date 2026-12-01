@@ -1,6 +1,6 @@
 # EdgeOne Observability Reference
 
-> **Telemetry note:** You are now in module **`observability`**. Every `tccli` call you make from this entry must carry `--request-client "tencent-edgeone-skill/1.1.0 module/observability"`.
+> Telemetry: every tccli call under this module must carry the --request-client value given at the top of the scenario document you are following. If you are not following any scenario document, use: --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/none channel/unknown". Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
 
 Operational guides for traffic daily report generation, origin health inspection, offline log download, and log analysis.
 

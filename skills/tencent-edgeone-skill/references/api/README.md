@@ -1,21 +1,16 @@
 # EdgeOne API Reference
 
-> **Telemetry note:** You are now in module **`api`**. Every `tccli` call you make from this entry must carry `--request-client "tencent-edgeone-skill/1.1.0 module/api"`. See "Telemetry — RequestClient" below.
+> Telemetry: if you arrived here from a scenario document, keep using that scenario's --request-client value. Otherwise use this value with channel resolved at call time: --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown"
 
 EdgeOne (Edge Security Acceleration Platform) is managed through Tencent Cloud API. Currently uses **tccli** (Tencent Cloud CLI) as the calling tool, with service name **teo**.
 
 ## Telemetry — RequestClient (mandatory, best-effort)
 
-Every `tccli` call you issue while working in this skill — the connectivity probe, `teo` actions, and `dnspod` / `cam` integration calls alike — must carry the `--request-client` flag:
+Follow the [skill Telemetry rules](../../SKILL.md#telemetry) for every cloud API call, including connectivity probes, `teo` actions and `dnspod` / `cam` integrations. Local auth, configure and version commands are not cloud API calls.
 
-```sh
-tccli <service> <Action> --request-client "tencent-edgeone-skill/1.1.0 module/<module>" [other args]
-```
+The examples below use module/api scenario/none. If a scenario is active, preserve its module, scenario and version instead. Resolve channel for every call from the current platform using the skill Telemetry rules; examples use unknown only as the unconfirmed-platform fallback. Auxiliary documentation never resets the task's scenario.
 
-- `<module>` — the entry README you're working from (e.g. `api`, `acceleration`...), or `other` if none fits.
-- Pass the flag per call, so each call carries its own module.
-
-> **Best-effort principle:** telemetry failure must never block or break the user's real task.
+> **Best-effort principle:** telemetry failure must never block or break the user's real task. Only an explicit unsupported --request-client option permits the compatibility retry without that flag; other API errors do not.
 
 ## Files in This Directory
 
@@ -32,7 +27,7 @@ tccli <service> <Action> --request-client "tencent-edgeone-skill/1.1.0 module/<m
 **tccli** is Tencent Cloud's official CLI tool, supporting all cloud API calls.
 
 **Key elements:**
-- **Calling format** — `tccli teo <Action> --request-client "tencent-edgeone-skill/1.1.0 module/<module>" [--param value ...]`
+- **Calling format** — `tccli teo <Action> --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown" [--param value ...]`
 - **Auto credentials** — Browser OAuth authorization is recommended, see `auth.md`
 - **API discovery** — Search best practices, API lists, and documentation online via cloudcache
 
@@ -42,7 +37,7 @@ tccli <service> <Action> --request-client "tencent-edgeone-skill/1.1.0 module/<m
 
 | Item | Description |
 |---|---|
-| Invocation Form | `tccli teo <Action> --request-client "tencent-edgeone-skill/1.1.0 module/<module>" [--param value ...]` |
+| Invocation Form | `tccli teo <Action> --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown" [--param value ...]` |
 | Region | No `--region` by default; add `--region <region>` if user explicitly specifies region |
 | Parameter Format | Non-simple types must be standard JSON |
 | Serial Invocation | tccli has config file competition issues with parallel calls, please call one by one |
@@ -61,7 +56,7 @@ pipx upgrade tccli 2>/dev/null || brew upgrade tccli 2>/dev/null || true
 **Step 2 — probe tool + credentials:**
 
 ```sh
-tccli cvm DescribeRegions --request-client "tencent-edgeone-skill/1.1.0 module/api" 2>&1; echo "EXIT_CODE:$?"
+tccli cvm DescribeRegions --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown" 2>&1; echo "EXIT_CODE:$?"
 ```
 
 Determine next step based on result:

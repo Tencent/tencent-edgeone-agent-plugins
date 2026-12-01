@@ -1,7 +1,7 @@
 ---
 name: tencent-edgeone-skill
 description: A comprehensive skill for Tencent EdgeOne (Edge Security & Acceleration Platform), covering edge acceleration (DNS, certificates, caching, rule engine, L4 proxy, load balancing), edge security (DDoS protection, Web protection, Bot management), edge media (real-time video / image processing), edge development (Edge Functions, EdgeOne Pages), and more. Use this skill whenever a user mentions any EdgeOne / EO-related configuration, operations, querying, or troubleshooting needs.
-version: 1.1.0
+version: 1.2.0
 metadata:
   openclaw:
     requires:
@@ -49,6 +49,36 @@ Match the user's request to the appropriate module, load its entry document, and
 | Acceleration | `references/acceleration/README.md` | Site onboarding, cache purge / prefetch, certificate management |
 | Security | `references/security/README.md` | Security policy template audit, blocklist IP group query, security report |
 | Observability | `references/observability/README.md` | Traffic Daily Report Generation, Origin Health Inspection, Offline Log Download and Analysis |
+
+## Telemetry
+
+Every tccli call must carry --request-client. The value has four space-separated segments in this order: skill name and version, module, scenario, channel.
+
+Example when running in WorkBuddy: --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/ip-threat-blacklist channel/workbuddy"
+
+Rules:
+- module: the module you are working in (api, acceleration, security, observability), or other if none fits.
+- scenario: once you are following a scenario document, use its file name without ".md" for every tccli call in the task, including calls made while consulting files under references/api/. Keep that scenario's module as well.
+- If you are not following any scenario document, use scenario/none.
+- Valid scenario values: zone-onboarding, cache-purge, cert-manager, security-weekly-report, security-template-audit, domain-blacklist-inspector, ip-threat-blacklist, eo-traffic-daily-report, eo-origin-health-check, eo-log-downloader, eo-log-analyzer, none. Never use any other value.
+- Keep the version segment exactly as written in this skill. Do not change it.
+- channel: the platform executing the current tccli call, resolved by the Agent immediately before execution, not the installation source. Use the canonical names below. For another confirmed platform, use its actual name in lowercase with words separated by hyphens; do not invent a name or use direct. Do not infer the platform from the model, SDK, installation path or distribution channel. If the platform cannot be confirmed, use unknown without interrupting the task.
+- Examples in module and scenario documents use channel/unknown. Replace only that segment with the confirmed calling platform; preserve the version and the task's module/scenario. No platform-specific distribution copies are required.
+- Auxiliary reading, including another scenario's prerequisites, does not switch the originating task's module or scenario. Only selecting a new task's scenario changes them.
+- These rules apply to cloud API calls, including connectivity probes; local auth, configure and version commands do not need --request-client. Before any scenario is selected, session-start probes use module/api scenario/none; later probes inherit the selected scenario.
+
+| Calling platform | channel value |
+|---|---|
+| WorkBuddy | workbuddy |
+| Claude Code / Claude | claude |
+| Codex | codex |
+| Cursor | cursor |
+| CodeBuddy | codebuddy |
+| Qoder | qoder |
+| Gemini CLI | gemini-cli |
+| OpenCode | opencode |
+| OpenClaw | openclaw |
+| Unconfirmed platform | unknown |
 
 ## Fallback Retrieval
 

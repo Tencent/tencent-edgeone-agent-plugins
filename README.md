@@ -46,7 +46,7 @@ A comprehensive Skill for Tencent Cloud EdgeOne that supports site access, domai
 > This Skill uses the [Tencent Cloud CLI](https://github.com/TencentCloud/tencentcloud-cli.git) to call Tencent Cloud APIs. The Tencent Cloud CLI must be installed before use — if it is not yet installed, the Agent will automatically install it after the Skill starts.
 
 **Included modules:**
- 
+
 | Module | Scenarios | Typical Triggers |
 |---|---|---|
 | **Acceleration** | <ul><li>Site onboarding wizard</li><li>Cache purge / prefetch</li><li>Certificate automation</li></ul> | <ul><li>"Onboard example.com to EO"</li><li>"Purge all cache under /static/"</li><li>"Certificate is expiring, help me renew"</li></ul> |
@@ -81,6 +81,12 @@ tencent-edgeone-skill/
 - **Write operations require user confirmation**: All write operations (create, modify, delete, etc.) will explain the impact and wait for user confirmation before execution.
 - **Never asks for secret keys**: The Agent will never ask for your SecretId / SecretKey — it uses browser-based OAuth for secure login.
 - **Read-only by default**: Security-related Skills default to read-only queries and do not perform any modifications.
+
+## Data and Telemetry
+
+The skill uses tccli to call cloud APIs. RequestClient labels those requests with the skill version, module, scenario and calling platform (`channel`, e.g. `workbuddy` or `claude`). The Agent resolves the platform before each API call and uses `unknown` when it cannot confirm it; the same skill is distributed to all platforms. These telemetry labels contain no conversation content or business command parameters; ordinary API requests still carry the parameters required for the user's task. This change adds no separate reporting service or Hooks.
+
+For maintainers: the top-level `version` in `skills/tencent-edgeone-skill/SKILL.md` is the only release-version source. After changing it, run `node scripts/sync-telemetry-version.mjs --write`, then `node scripts/sync-telemetry-version.mjs --check`. This updates RequestClient and manifest versions, not tccli versions or channel values.
 
 ## Resources
 

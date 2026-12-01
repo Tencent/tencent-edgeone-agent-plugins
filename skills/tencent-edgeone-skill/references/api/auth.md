@@ -2,10 +2,12 @@
 
 ## Login Method
 
+Telemetry: these examples use module/api scenario/none. When following a scenario, keep that scenario's full --request-client value instead; this probe does not reset the task context. Resolve channel from the current calling platform before execution. If the CLI explicitly rejects --request-client as unsupported, apply the compatibility retry in `README.md` before deciding whether login is needed.
+
 First, run the following command to verify the current login status:
 
 ```sh
-tccli cvm DescribeRegions --request-client "tencent-edgeone-skill/1.1.0 module/api" 2>&1; echo "EXIT_CODE:$?"
+tccli cvm DescribeRegions --request-client "tencent-edgeone-skill/1.2.0 module/api scenario/none channel/unknown" 2>&1; echo "EXIT_CODE:$?"
 ```
 
 - If a normal result is returned, you are already logged in — no need to log in again.
@@ -28,7 +30,7 @@ After execution, TCCLI will start a temporary port on your machine and print an 
 
 **Determining whether login is needed:**
 
-1. First run `tccli cvm DescribeRegions`.
+1. First run the login-status probe above with the applicable --request-client value.
 2. If a **reasonable success result** is returned, consider the user logged in and proceed with subsequent operations.
 3. If an error is returned or the command cannot execute, you must first run `tccli auth login`.
 4. Never ask the user for `SecretId` / `SecretKey`, and do not execute commands that might expose credential contents (especially `tccli configure list`).
