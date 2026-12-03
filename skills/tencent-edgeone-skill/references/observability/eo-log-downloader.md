@@ -2,6 +2,10 @@
 
 Users describe a time range and domain in natural language to automatically retrieve the corresponding offline log download links, eliminating the tedious steps of manually selecting time ranges and domains in the console.
 
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-log-downloader channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+
+When used only as an auxiliary reference for another task, keep that task's originating module and scenario instead.
+
 ## APIs Involved
 
 | Action | Description |

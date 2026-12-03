@@ -46,7 +46,7 @@ A comprehensive Skill for Tencent Cloud EdgeOne that supports site access, domai
 > This Skill uses the [Tencent Cloud CLI](https://github.com/TencentCloud/tencentcloud-cli.git) to call Tencent Cloud APIs. The Tencent Cloud CLI must be installed before use — if it is not yet installed, the Agent will automatically install it after the Skill starts.
 
 **Included modules:**
- 
+
 | Module | Scenarios | Typical Triggers |
 |---|---|---|
 | **Acceleration** | <ul><li>Site onboarding wizard</li><li>Cache purge / prefetch</li><li>Certificate automation</li></ul> | <ul><li>"Onboard example.com to EO"</li><li>"Purge all cache under /static/"</li><li>"Certificate is expiring, help me renew"</li></ul> |
@@ -81,6 +81,12 @@ tencent-edgeone-skill/
 - **Write operations require user confirmation**: All write operations (create, modify, delete, etc.) will explain the impact and wait for user confirmation before execution.
 - **Never asks for secret keys**: The Agent will never ask for your SecretId / SecretKey — it uses browser-based OAuth for secure login.
 - **Read-only by default**: Security-related Skills default to read-only queries and do not perform any modifications.
+
+## Data and Telemetry
+
+The skill uses tccli to call cloud APIs. RequestClient labels those requests with the skill version, module, scenario and installation/distribution channel or calling platform (`channel`, e.g. `claude-code` or `workbuddy-expert`). Before each API call, the Agent first selects a matching value from the [preferred channel table](skills/tencent-edgeone-skill/SKILL.md#preferred-channel-values), prioritizing a confirmed installation/distribution source over the executing platform. If the source is unknown, it uses the platform's standard value when available without guessing a marketplace source. Only when no standard value matches does the AI supply the corresponding platform name, using lowercase letters, digits and hyphens; an unidentifiable platform falls back to `direct`, not `invalid`. All platforms use the same skill. These telemetry labels contain no conversation content or business command parameters; ordinary API requests still carry the parameters required for the user's task. This change adds no separate reporting service or Hooks.
+
+The top-level `version` in `skills/tencent-edgeone-skill/SKILL.md` is the release-version source; keep RequestClient versions and the three plugin manifests consistent with it.
 
 ## Resources
 

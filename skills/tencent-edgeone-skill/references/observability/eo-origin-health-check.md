@@ -2,6 +2,8 @@
 
 Query the origin status code distribution and origin health ratio for a specified domain or the entire account over a given time range, to quickly determine whether the issue lies with the CDN or the origin server.
 
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/observability scenario/eo-origin-health-check channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+
 ## APIs Involved
 
 | Action | Description |

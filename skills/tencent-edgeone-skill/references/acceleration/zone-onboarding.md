@@ -2,6 +2,8 @@
 
 End-to-end domain onboarding to EdgeOne: confirm plan → create site → verify ownership → add acceleration domain → apply and deploy certificate.
 
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/acceleration scenario/zone-onboarding channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+
 ## Important Concepts
 
 ### Alias Zone Name (AliasZoneName)
