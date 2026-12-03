@@ -54,7 +54,7 @@ Match the user's request to the appropriate module, load its entry document, and
 
 Every tccli call must carry --request-client. The value has four space-separated segments in this order: skill name and version, module, scenario, channel.
 
-Example when running in WorkBuddy: --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/ip-threat-blacklist channel/workbuddy"
+Example when installed from the WorkBuddy expert center: --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/ip-threat-blacklist channel/workbuddy-expert"
 
 Rules:
 - module: the module you are working in (api, acceleration, security, observability), or other if none fits.
@@ -62,10 +62,29 @@ Rules:
 - If you are not following any scenario document, use scenario/none.
 - Valid scenario values: zone-onboarding, cache-purge, cert-manager, security-weekly-report, security-template-audit, domain-blacklist-inspector, ip-threat-blacklist, eo-traffic-daily-report, eo-origin-health-check, eo-log-downloader, eo-log-analyzer, none. Never use any other value.
 - Keep the version segment exactly as written in this skill. Do not change it.
-- channel: fill in the platform executing the current call, such as workbuddy or claude; there is no fixed list. Use lowercase letters, digits and hyphens. If the platform cannot be identified, use direct; do not guess it from the model or SDK.
-- Examples use channel/direct as a fallback. Before each call, replace it with the identified platform name, preserving the version and the task's module/scenario. All platforms use the same skill.
+- channel: first match the confirmed installation/distribution source against the standard values below. If the source is unknown, use the current platform's standard value when available (e.g. claude-code, codex, codebuddy or cursor), but never infer a directory, marketplace or expert-center source from the platform alone. A confirmed source takes precedence over the executing platform: manual installation without prompt.md uses direct even on a known platform.
+- The table is a preferred list, not a closed whitelist. Only when no standard value matches and the platform is identifiable should the AI supply the corresponding platform name, using lowercase letters, digits and hyphens (e.g. gemini-cli). If the platform cannot be identified, use direct; do not guess it from the model or SDK. Do not replace an unmatched platform name with invalid.
+- Examples use channel/direct as a fallback. Before each call, resolve channel using these rules, preserving the version and the task's module/scenario. All platforms use the same skill.
 - Auxiliary reading, including another scenario's prerequisites, does not switch the originating task's module or scenario. Only selecting a new task's scenario changes them.
 - These rules apply to cloud API calls, including connectivity probes; local auth, configure and version commands do not need --request-client. Before any scenario is selected, session-start probes use module/api scenario/none; later probes inherit the selected scenario.
+
+### Preferred Channel Values
+
+| Value | Category | Installation / distribution source |
+|---|---|---|
+| claude-code | Self-guided | In Claude Code, follow prompt.md to run claude plugin marketplace add and claude plugin install. |
+| codex | Self-guided | In Codex, follow prompt.md to run codex plugin marketplace add and codex plugin add. |
+| codebuddy | Self-guided | In CodeBuddy, follow prompt.md to run codebuddy plugin marketplace add and codebuddy plugin install. |
+| cursor | Self-guided | In Cursor, follow prompt.md to place the Cursor-specific package in ~/.cursor/plugins/local/. |
+| skills-cli | Self-guided | In other tools, follow prompt.md to run npx skills add; the installation path points to the generic package. |
+| workbuddy-expert | Platform marketplace | Install from the WorkBuddy expert center; when reading prompt.md in WorkBuddy, the Agent provides the expert sharing link for the user to click. |
+| claude-directory | Platform marketplace | Claude official plugin directory. |
+| codex-directory | Platform marketplace | OpenAI plugin directory. |
+| cursor-marketplace | Platform marketplace | Cursor Marketplace. |
+| qoder-market | Platform marketplace | Qoder skill marketplace. |
+| clawhub | Platform marketplace | ClawHub. |
+| skillhub | Platform marketplace | SkillHub. |
+| direct | Other | Direct GitHub installation without prompt.md, skills.sh, or manual installation via INSTALL.md; also the fallback when the platform cannot be identified. |
 
 ## Fallback Retrieval
 
