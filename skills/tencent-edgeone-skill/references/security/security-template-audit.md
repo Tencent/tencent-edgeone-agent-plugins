@@ -2,6 +2,8 @@
 
 Audit EdgeOne security policy template coverage, output template-to-bound-resource mappings, and find domains without any bound templates — suitable for security audit scenarios.
 
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/security-template-audit channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+
 ## APIs Involved
 
 | Action | Description |

@@ -2,6 +2,8 @@
 
 Manage the security protection status of EdgeOne zones: generate configuration snapshots, detect abnormal policy changes, and produce security reports.
 
+Telemetry: every tccli call in this scenario must carry --request-client "tencent-edgeone-skill/1.2.0 module/security scenario/security-weekly-report channel/direct", including calls made while consulting files under references/api/. Before executing, resolve channel from the current calling platform using the skill's Telemetry rules.
+
 ## APIs Involved
 
 | Action | Description |
